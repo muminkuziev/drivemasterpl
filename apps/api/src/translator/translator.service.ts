@@ -21,7 +21,6 @@ export interface TranslatorUsage {
 const DEFAULT_STT_MODEL = 'gpt-4o-mini-transcribe';
 const DEFAULT_LLM_MODEL = 'gpt-4o-mini';
 const DEFAULT_TTS_MODEL = 'gpt-4o-mini-tts';
-const DEFAULT_FREE_TOTAL_LIMIT = 3;
 const DEFAULT_PREMIUM_DAILY_LIMIT = 20;
 
 // OpenAI Whisper/transkripsiya javobidagi `language` maydoni to'liq ingliz
@@ -68,23 +67,11 @@ export class TranslatorService {
     return Number(this.config.get<string>('TRANSLATOR_PREMIUM_DAILY_LIMIT')) || DEFAULT_PREMIUM_DAILY_LIMIT;
   }
 
-  private freeTotalLimit(): number {
-    return Number(this.config.get<string>('TRANSLATOR_FREE_TOTAL_LIMIT')) || DEFAULT_FREE_TOTAL_LIMIT;
-  }
-
+  // Fully free: every user gets the same fair-use daily limit (former premium limit).
   async getUsage(user: User): Promise<TranslatorUsage> {
-    if (user.isPremium) {
-      const limit = this.premiumDailyLimit();
-      const used = user.translatorDailyDate === todayBucket() ? user.translatorDailyCount : 0;
-      return { isPremium: true, used, limit, remaining: Math.max(0, limit - used) };
-    }
-    const limit = this.freeTotalLimit();
-    return {
-      isPremium: false,
-      used: user.translatorFreeUsed,
-      limit,
-      remaining: Math.max(0, limit - user.translatorFreeUsed),
-    };
+    const limit = this.premiumDailyLimit();
+    const used = user.translatorDailyDate === todayBucket() ? user.translatorDailyCount : 0;
+    return { isPremium: true, used, limit, remaining: Math.max(0, limit - used) };
   }
 
   private async checkAndConsumeQuota(user: User): Promise<void> {
@@ -92,27 +79,15 @@ export class TranslatorService {
       throw new ForbiddenException({ statusCode: 403, code: 'TRANSLATOR_DISABLED' });
     }
 
-    if (user.isPremium) {
-      const limit = this.premiumDailyLimit();
-      const today = todayBucket();
-      const used = user.translatorDailyDate === today ? user.translatorDailyCount : 0;
-      if (used >= limit) {
-        throw new ForbiddenException({ statusCode: 403, code: 'DAILY_LIMIT_EXCEEDED', limit });
-      }
-      await this.prisma.user.update({
-        where: { id: user.id },
-        data: { translatorDailyDate: today, translatorDailyCount: used + 1 },
-      });
-      return;
-    }
-
-    const limit = this.freeTotalLimit();
-    if (user.translatorFreeUsed >= limit) {
-      throw new ForbiddenException({ statusCode: 403, code: 'FREE_LIMIT_EXCEEDED', limit });
+    const limit = this.premiumDailyLimit();
+    const today = todayBucket();
+    const used = user.translatorDailyDate === today ? user.translatorDailyCount : 0;
+    if (used >= limit) {
+      throw new ForbiddenException({ statusCode: 403, code: 'DAILY_LIMIT_EXCEEDED', limit });
     }
     await this.prisma.user.update({
       where: { id: user.id },
-      data: { translatorFreeUsed: user.translatorFreeUsed + 1 },
+      data: { translatorDailyDate: today, translatorDailyCount: used + 1 },
     });
   }
 

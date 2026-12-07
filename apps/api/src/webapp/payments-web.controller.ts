@@ -1,4 +1,4 @@
-import { BadRequestException, Body, Controller, Get, Post, Query, UseGuards } from '@nestjs/common';
+import { BadRequestException, Body, Controller, Get, GoneException, Post, Query, UseGuards } from '@nestjs/common';
 import { PaymentsService } from '../payments/payments.service';
 import { UsersService } from '../users/users.service';
 import { TelegramAuthGuard } from './telegram-auth.guard';
@@ -12,11 +12,9 @@ export class PaymentsWebController {
   ) {}
 
   @Post('request-premium')
-  async requestPremium(@Body() body: { telegramId?: string; phone?: string }) {
-    if (!body.telegramId) throw new BadRequestException('telegramId talab qilinadi');
-    if (!body.phone) throw new BadRequestException('phone talab qilinadi');
-    const user = await this.usersService.findOrCreateByTelegramId(body.telegramId);
-    return this.paymentsService.createPendingRequest(user.id, body.phone);
+  requestPremium(@Body() _body: { telegramId?: string; phone?: string }) {
+    // DriveMaster is fully free (2026-12-07): no new payment requests. Old rows stay as history.
+    throw new GoneException({ statusCode: 410, code: 'APP_IS_FREE', message: "DriveMaster to'liq bepul" });
   }
 
   @Get('my-status')

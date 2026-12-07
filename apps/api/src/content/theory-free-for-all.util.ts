@@ -1,11 +1,9 @@
 /**
- * Vaqtincha o'chirish/yoqish tugmasi — mijoz bazasini yig'ish bosqichida
- * barcha teoriya kontenti (matn/rasm/video) hamma uchun bepul ochiladi,
- * premium tekshiruvi chetlab o'tiladi. `User.isPremium` bazadagi qiymati
- * o'zgarmaydi — faqat kontentga kirish tekshiruvi vaqtincha bypass qilinadi,
- * shuning uchun keyinchalik `THEORY_FREE_FOR_ALL=false` qilib qaytarish
- * hech qanday ma'lumot migratsiyasisiz mumkin.
+ * DriveMaster 2.0 is fully free (owner decision 2026-12-07): every user gets all theory
+ * content (text, images, video), road signs, the exam simulator and psych tests.
+ * `User.isPremium` stays in the database untouched; the payments table is kept as history.
+ * The THEORY_FREE_FOR_ALL env variable is no longer read.
  */
 export function isTheoryFreeForAll(): boolean {
-  return process.env.THEORY_FREE_FOR_ALL === 'true';
+  return true;
 }

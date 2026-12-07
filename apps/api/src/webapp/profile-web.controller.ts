@@ -21,7 +21,7 @@ export class ProfileWebController {
       isPremium: user.isPremium || isTheoryFreeForAll(),
       premiumSince: user.premiumSince,
       createdAt: user.createdAt,
-      premiumPriceGrosz: 6600,
+      premiumPriceGrosz: 0, // fully free since 2026-12-07
       blikPhone: this.config.get<string>('ADMIN_BLIK_PHONE') || null,
     };
   }
