@@ -30,14 +30,14 @@ function Media({ q, phase }: { q: ExamQuestion; phase: Phase | 'review' }) {
     if (phase === 'read') {
       return (
         <div className="mb-3 rounded-2xl flex items-center justify-center text-sm" style={{ ...card, height: 120, color: 'var(--dm-text-muted)' }}>
-          🎥 {t('exam.videoLater')}
+          {t('exam.videoLater')}
         </div>
       );
     }
     if (phase === 'answer') {
       return (
         <div className="mb-3 rounded-2xl flex items-center justify-center text-sm" style={{ ...card, height: 60, color: 'var(--dm-text-muted)' }}>
-          🎥 {t('exam.videoShown')}
+          {t('exam.videoShown')}
         </div>
       );
     }
@@ -100,7 +100,7 @@ function QuestionView({
     <>
       <Media q={q} phase={mediaFree ? 'review' : phase} />
       <div className="rounded-2xl p-4 mb-3" style={card}>
-        <p style={{ color: 'var(--dm-text)' }}>❓ {q.textPl}</p>
+        <p style={{ color: 'var(--dm-text)' }}>{q.textPl}</p>
         {locale !== 'pl' && (
           <p className="mt-1" style={{ color: 'var(--dm-text-muted)' }}>
             {locale === 'uk' && !q.textUk ? '\u{1F1F7}\u{1F1FA}' : flag}{' '}
@@ -366,7 +366,7 @@ export function Exam() {
             style={{ ...card, border: '1px solid var(--dm-gold)' }}
           >
             <span className="font-bold block" style={{ color: 'var(--dm-gold)' }}>
-              📘 {t('exam.modePractice')}
+              {t('exam.modePractice')}
             </span>
             <span className="text-sm block mt-1" style={{ color: 'var(--dm-text-muted)' }}>
               {t('exam.modePracticeDesc')}
@@ -378,7 +378,7 @@ export function Exam() {
             className="dm-press w-full rounded-2xl px-5 py-4 font-bold text-left"
             style={{ background: 'var(--dm-gold)', color: 'var(--dm-bg)' }}
           >
-            <span className="font-bold block">🎓 {t('exam.modeExam')}</span>
+            <span className="font-bold block">{t('exam.modeExam')}</span>
             <span className="text-sm block mt-1" style={{ opacity: 0.8, fontWeight: 400 }}>
               {t('exam.modeExamDesc')}
             </span>
@@ -421,7 +421,7 @@ export function Exam() {
                   />
                 </div>
                 <p className="mt-1 font-bold" style={{ color: r.passed ? 'var(--dm-success)' : 'var(--dm-error)' }}>
-                  {r.passed ? `✅ ${t('exam.passed')}` : `❌ ${t('exam.failed')}`}
+                  {r.passed ? `${t('exam.passed')}` : `${t('exam.failed')}`}
                 </p>
                 <p className="text-xs mt-1" style={{ color: 'var(--dm-text-muted)' }}>
                   {t('exam.passNeeded')}: {exam.passScore}
@@ -450,7 +450,7 @@ export function Exam() {
             })}
           </div>
           <p className="text-xs mb-3" style={{ color: 'var(--dm-text-muted)' }}>
-            🟢 {t('exam.correct')} · 🔴 {t('exam.wrong')} · ⚪ {t('exam.unanswered')}
+            <span className="dx-dot ok" />{t('exam.correct')} <span className="dx-dot bad" />{t('exam.wrong')} <span className="dx-dot none" />{t('exam.unanswered')}
           </p>
 
           {reviewIdx !== null && qs[reviewIdx] && (
@@ -531,7 +531,7 @@ export function Exam() {
 
         {practice && fb && selectedId && (
           <p className="text-sm font-bold mt-3" style={{ color: selectedId === fb.correct ? 'var(--dm-success)' : 'var(--dm-error)' }}>
-            {selectedId === fb.correct ? `✅ ${t('exam.feedbackCorrect')}` : `❌ ${t('exam.feedbackWrong')}`}
+            {selectedId === fb.correct ? `${t('exam.feedbackCorrect')}` : `${t('exam.feedbackWrong')}`}
           </p>
         )}
 
@@ -552,7 +552,7 @@ export function Exam() {
             border: canAnswer && selectedId ? 'none' : '1px solid var(--dm-border)',
           }}
         >
-          {last ? t('exam.finish') : practice ? t('exam.next') : t('exam.confirm')} ➡️
+          {last ? t('exam.finish') : practice ? t('exam.next') : t('exam.confirm')}
         </button>
         <button
           type="button"

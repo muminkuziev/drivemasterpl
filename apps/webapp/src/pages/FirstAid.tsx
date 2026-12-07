@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router-dom';
+import { Glyph } from '../components/Glyph';
 import { useTranslation } from '../i18n/LocaleContext';
 
 const NUMBERS = [
@@ -26,7 +27,7 @@ export function FirstAid() {
           ‹
         </button>
         <h1 className="text-lg font-bold" style={{ color: 'var(--dm-text)' }}>
-          🚑 {t('firstAid.title')}
+          {t('firstAid.title')}
         </h1>
       </header>
 
@@ -62,7 +63,7 @@ export function FirstAid() {
             style={{ background: 'var(--dm-card)', border: '1px solid var(--dm-border)', boxShadow: 'var(--dm-shadow)' }}
           >
             <p className="font-semibold text-sm mb-1.5" style={{ color: 'var(--dm-text)' }}>
-              {STEP_ICONS[i]} {t(`firstAid.${key}.title`)}
+              <span style={{ display: 'inline-flex', verticalAlign: '-4px', marginRight: 8, color: 'var(--dm-gold)' }}><Glyph e={STEP_ICONS[i]} size={20} /></span>{t(`firstAid.${key}.title`)}
             </p>
             <p className="text-sm" style={{ color: 'var(--dm-text-muted)', lineHeight: 1.6 }}>
               {t(`firstAid.${key}.text`)}

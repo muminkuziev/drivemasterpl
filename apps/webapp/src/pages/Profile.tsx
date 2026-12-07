@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Glyph } from '../components/Glyph';
 import { BottomNav } from '../components/BottomNav';
 import { useNavigate } from 'react-router-dom';
 import { fetchPaymentStatus, fetchProfile, requestPremium } from '../api';
@@ -71,7 +72,7 @@ export function Profile() {
           ‹
         </button>
         <h1 className="text-lg font-bold" style={{ color: 'var(--dm-text)' }}>
-          👤 {t('profile.title')}
+          {t('profile.title')}
         </h1>
       </header>
 
@@ -137,7 +138,7 @@ export function Profile() {
               className="flex items-center justify-center rounded-xl shrink-0"
               style={{ width: 48, height: 48, background: 'var(--dm-bg-elevated)', fontSize: 24 }}
             >
-              💳
+              <Glyph name="card" size={24} />
             </span>
             <span className="flex-1">
               <span className="block font-semibold" style={{ color: 'var(--dm-text)' }}>
@@ -211,7 +212,7 @@ export function Profile() {
             className="flex items-center justify-center rounded-xl shrink-0"
             style={{ width: 48, height: 48, background: 'var(--dm-bg-elevated)', fontSize: 24 }}
           >
-            🌐
+            <Glyph name="globe" size={24} />
           </span>
           <span className="flex-1">
             <span className="block font-semibold" style={{ color: 'var(--dm-text)' }}>
@@ -257,7 +258,7 @@ export function Profile() {
             className="flex items-center justify-center rounded-xl shrink-0"
             style={{ width: 48, height: 48, background: 'var(--dm-bg-elevated)', fontSize: 24 }}
           >
-            💬
+            <Glyph name="chat" size={24} />
           </span>
           <span className="flex-1 font-semibold" style={{ color: 'var(--dm-text)' }}>
             {t('profile.feedback')}

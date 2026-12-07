@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Glyph, SignShape } from '../components/Glyph';
 import { BottomNav } from '../components/BottomNav';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { fetchRoadSignCategories, fetchRoadSignsByCategory } from '../api';
@@ -68,7 +69,7 @@ export function RoadSigns() {
           ‹
         </button>
         <h1 className="text-lg font-bold" style={{ color: 'var(--dm-text)' }}>
-          🚦 {t('signs.title')}
+          {t('signs.title')}
         </h1>
       </header>
 
@@ -95,7 +96,7 @@ export function RoadSigns() {
                 className="flex items-center justify-center rounded-full"
                 style={{ width: 40, height: 40, background: 'var(--dm-bg-elevated)', fontSize: 20 }}
               >
-                {cat.icon}
+                <SignShape kind={cat.key} size={30} />
               </span>
               <span
                 className="text-[11px] leading-tight text-center"
@@ -160,7 +161,7 @@ export function RoadSigns() {
                     className="flex items-center justify-center rounded-xl shrink-0"
                     style={{ width: 64, height: 64, background: 'var(--dm-bg-elevated)', fontSize: 24 }}
                   >
-                    👮
+                    <Glyph name="police" size={28} />
                   </span>
                 )}
                 <div className="flex-1 min-w-0">

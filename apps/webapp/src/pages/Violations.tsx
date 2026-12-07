@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router-dom';
+import { Glyph } from '../components/Glyph';
 import { useTranslation } from '../i18n/LocaleContext';
 
 const SPEED_TABLE = [
@@ -36,7 +37,7 @@ export function Violations() {
           ‹
         </button>
         <h1 className="text-lg font-bold" style={{ color: 'var(--dm-text)' }}>
-          🚨 {t('violations.title')}
+          {t('violations.title')}
         </h1>
       </header>
 
@@ -53,7 +54,7 @@ export function Violations() {
               style={{ background: 'var(--dm-card)', border: '1px solid var(--dm-border)', boxShadow: 'var(--dm-shadow)' }}
             >
               <div className="flex items-center gap-2 mb-1.5">
-                <span style={{ fontSize: 20 }}>{v.icon}</span>
+                <span style={{ display: 'inline-flex', color: 'var(--dm-gold)' }}><Glyph e={v.icon} size={22} /></span>
                 <span className="font-semibold text-sm flex-1" style={{ color: 'var(--dm-text)' }}>
                   {t(`violations.${v.key}.title`)}
                 </span>

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Glyph } from '../components/Glyph';
 import { useNavigate } from 'react-router-dom';
 import { haptic, getTelegramId } from '../telegram';
 import { useTranslation } from '../i18n/LocaleContext';
@@ -165,7 +166,7 @@ export function Translator() {
           ‹
         </button>
         <h1 className="text-lg font-bold" style={{ color: 'var(--dm-text)' }}>
-          🗣 {t('translator.title')}
+          {t('translator.title')}
         </h1>
       </header>
 
@@ -224,7 +225,7 @@ export function Translator() {
                 className="text-sm underline text-center"
                 style={{ color: 'var(--dm-text-muted)' }}
               >
-                🔊 {t('translator.replay')}
+                {t('translator.replay')}
               </button>
             </div>
           )}
@@ -270,7 +271,7 @@ export function Translator() {
               opacity: status === 'processing' ? 0.6 : 1,
             }}
           >
-            {status === 'processing' ? '⏳' : status === 'recording' ? '⏹' : '🎙'}
+            <Glyph name={status === 'processing' ? 'wait' : status === 'recording' ? 'stop' : 'mic'} size={34} />
           </button>
 
           <p className="text-sm text-center" style={{ color: 'var(--dm-text-muted)' }}>

@@ -116,7 +116,7 @@
   },
   "psychMenu": {
     "title": "Psychology",
-    "disclaimer": "⚠️ For a standard <b>category B</b> license, the psychological examination is usually NOT required — it's mandatory only for professional drivers (C/D), taxi drivers, emergency vehicle drivers, and those reinstating a revoked license. The exercises below are not real exam questions — they are original psychomotor practice exercises.",
+    "disclaimer": "For a standard <b>category B</b> license, the psychological examination is usually NOT required — it's mandatory only for professional drivers (C/D), taxi drivers, emergency vehicle drivers, and those reinstating a revoked license. The exercises below are not real exam questions — they are original psychomotor practice exercises.",
     "exercise": {
       "attention": "Attention Exercise",
       "reaction": "Reaction Speed",
@@ -178,7 +178,7 @@
       "red": "Red",
       "yellow": "Yellow",
       "green": "Green",
-      "sound": "🔊 Sound"
+      "sound": "Sound"
     },
     "resultLabel": "points · {{errors}} errors"
   },
@@ -193,11 +193,11 @@
   "profile": {
     "title": "Profile",
     "guest": "Guest",
-    "premium": "✅ Full access · free",
+    "premium": "Full access · free",
     "free": "Free user",
     "buyPremiumTitle": "Buy Premium",
     "buyPremiumSubtitle": "66 zł via BLIK",
-    "buyPremiumFeatures": "✅ 2105 theory questions (text, photo, video)\n✅ 323 official road signs\n✅ Psychological exam practice\n✅ One-time payment — lifetime access",
+    "buyPremiumFeatures": "2105 theory questions (text, photo, video)\n✅ 323 official road signs\n✅ Psychological exam practice\n✅ One-time payment — lifetime access",
     "buyPremiumPhonePlaceholder": "Your phone number",
     "buyPremiumInstructions": "Transfer {{amount}} zł via BLIK to {{phone}}, then enter your phone number here. The admin will review and activate premium.",
     "buyPremiumSubmit": "I've sent it",
@@ -236,7 +236,7 @@
     "item2": { "title": "Warning triangle (trójkąt ostrzegawczy)", "text": "Must always be in the car. Must be certified and complete (all parts) — used to mark an accident scene on the road.", "law": "Regulation of the Minister of Infrastructure on technical conditions for vehicles" },
     "item3": { "title": "Reflective vest (kamizelka odblaskowa)", "text": "Not required to be kept in the car. But if you get out of the car after dark outside a built-up area, you're legally considered a \"pedestrian\", and wearing a reflective element becomes MANDATORY.", "law": "Road Traffic Law — rule on reflective elements for pedestrians" },
     "item4": { "title": "First aid kit (apteczka)", "text": "Currently (as of 2026) not legally mandatory for passenger cars — only recommended. The Ministry of Infrastructure is discussing making this mandatory in the future, so the rule may change.", "law": "Current status — not yet mandatory (change pending)" },
-    "fineNote": "⚠️ Missing mandatory equipment during a road check can result in a fine of 20 to 500 zł."
+    "fineNote": "Missing mandatory equipment during a road check can result in a fine of 20 to 500 zł."
   },
   "violations": {
     "title": "Violations & Fines",
@@ -257,7 +257,7 @@
     "speedRow8": "61–70 km/h",
     "speedRow9": "71 km/h and above",
     "drunkDriving": {
-      "title": "🍺 Drunk driving — this is not a simple fine",
+      "title": "Drunk driving — this is not a simple fine",
       "intro": "For driving under the influence of alcohol, police don't issue a simple on-the-spot fine — the case always goes to court, and there are two tiers:",
       "tier1Title": "0.2‰ – 0.5‰ (\"after alcohol use\") — misdemeanor",
       "tier1Text": "Fine of 2500–30,000 zł, driving ban of 6 months to 3 years, 15 points.",
@@ -266,11 +266,11 @@
       "note": "From March 3, 2026, zero tolerance for alcohol applies to drivers on a probationary license (held less than 1 year)."
     },
     "pointsSystem": {
-      "title": "📊 How the points system works",
+      "title": "How the points system works",
       "text": "The limit for drivers with a license under 1 year is <b>20 points</b>, for experienced drivers — <b>24 points</b>. Exceeding the limit can result in license revocation. Each point automatically expires <b>1 year</b> after the fine is paid. From June 2026, points for serious violations like running a red light or phone use can no longer be reduced through a paid course."
     },
     "courtRights": {
-      "title": "⚖️ If you don't agree with the fine — your rights",
+      "title": "If you don't agree with the fine — your rights",
       "text": "You're not obligated to accept the fine offered by the police — if you disagree, you have the right to take the case to court. But in court the fine may be higher (there's no legal upper limit, up to 30,000 zł in serious cases), and court costs will also fall on you. So think this decision through carefully."
     }
   },

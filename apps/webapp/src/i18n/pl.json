@@ -116,7 +116,7 @@
   },
   "psychMenu": {
     "title": "Psychologia",
-    "disclaimer": "⚠️ Przy zwykłym prawie jazdy <b>kategorii B</b> badanie psychologiczne zazwyczaj NIE jest wymagane — obowiązuje tylko kierowców zawodowych (C/D), taksówkarzy, kierowców pojazdów uprzywilejowanych oraz osoby odzyskujące cofnięte uprawnienia. Poniższe ćwiczenia nie są prawdziwymi pytaniami egzaminacyjnymi — to oryginalne ćwiczenia psychomotoryczne.",
+    "disclaimer": "Przy zwykłym prawie jazdy <b>kategorii B</b> badanie psychologiczne zazwyczaj NIE jest wymagane — obowiązuje tylko kierowców zawodowych (C/D), taksówkarzy, kierowców pojazdów uprzywilejowanych oraz osoby odzyskujące cofnięte uprawnienia. Poniższe ćwiczenia nie są prawdziwymi pytaniami egzaminacyjnymi — to oryginalne ćwiczenia psychomotoryczne.",
     "exercise": {
       "attention": "Ćwiczenie uwagi",
       "reaction": "Szybkość reakcji",
@@ -178,7 +178,7 @@
       "red": "Czerwony",
       "yellow": "Żółty",
       "green": "Zielony",
-      "sound": "🔊 Dźwięk"
+      "sound": "Dźwięk"
     },
     "resultLabel": "punktów · błędów: {{errors}}"
   },
@@ -193,11 +193,11 @@
   "profile": {
     "title": "Profil",
     "guest": "Gość",
-    "premium": "✅ Pełny dostęp · za darmo",
+    "premium": "Pełny dostęp · za darmo",
     "free": "Użytkownik bezpłatny",
     "buyPremiumTitle": "Kup Premium",
     "buyPremiumSubtitle": "66 zł przez BLIK",
-    "buyPremiumFeatures": "✅ 2105 pytań teoretycznych (tekst, zdjęcia, wideo)\n✅ 323 oficjalne znaki drogowe\n✅ Ćwiczenia do badania psychologicznego\n✅ Jednorazowa płatność — dostęp na zawsze",
+    "buyPremiumFeatures": "2105 pytań teoretycznych (tekst, zdjęcia, wideo)\n✅ 323 oficjalne znaki drogowe\n✅ Ćwiczenia do badania psychologicznego\n✅ Jednorazowa płatność — dostęp na zawsze",
     "buyPremiumPhonePlaceholder": "Twój numer telefonu",
     "buyPremiumInstructions": "Prześlij {{amount}} zł przez BLIK na numer {{phone}}, a następnie wpisz tutaj swój numer telefonu. Administrator sprawdzi płatność i aktywuje Premium.",
     "buyPremiumSubmit": "Wysłałem",
@@ -236,7 +236,7 @@
     "item2": { "title": "Trójkąt ostrzegawczy", "text": "Zawsze musi być w samochodzie. Musi mieć homologację i być kompletny (wszystkie części) — służy do oznaczenia miejsca wypadku na drodze.", "law": "Rozporządzenie Ministra Infrastruktury w sprawie warunków technicznych pojazdów" },
     "item3": { "title": "Kamizelka odblaskowa", "text": "Nie trzeba jej wozić w samochodzie. Jeśli jednak po zmroku wysiadasz z auta poza obszarem zabudowanym, według prawa jesteś „pieszym”, a noszenie elementu odblaskowego jest OBOWIĄZKOWE.", "law": "Prawo o ruchu drogowym — przepis o elementach odblaskowych dla pieszych" },
     "item4": { "title": "Apteczka", "text": "Obecnie (stan na 2026 r.) nie jest prawnie obowiązkowa w samochodach osobowych — jest tylko zalecana. Ministerstwo Infrastruktury rozważa wprowadzenie tego obowiązku w przyszłości, więc przepis może się zmienić.", "law": "Stan obecny — jeszcze nieobowiązkowa (zmiana w toku)" },
-    "fineNote": "⚠️ Brak obowiązkowego wyposażenia podczas kontroli drogowej może skutkować mandatem od 20 do 500 zł."
+    "fineNote": "Brak obowiązkowego wyposażenia podczas kontroli drogowej może skutkować mandatem od 20 do 500 zł."
   },
   "violations": {
     "title": "Wykroczenia i mandaty",
@@ -257,7 +257,7 @@
     "speedRow8": "61–70 km/h",
     "speedRow9": "71 km/h i więcej",
     "drunkDriving": {
-      "title": "🍺 Jazda po alkoholu — to nie jest zwykły mandat",
+      "title": "Jazda po alkoholu — to nie jest zwykły mandat",
       "intro": "Za jazdę pod wpływem alkoholu policja nie wystawia zwykłego mandatu na miejscu — sprawa zawsze trafia do sądu, a kary dzielą się na dwa progi:",
       "tier1Title": "0,2‰ – 0,5‰ („stan po użyciu alkoholu”) — wykroczenie",
       "tier1Text": "Grzywna 2500–30 000 zł, zakaz prowadzenia pojazdów od 6 miesięcy do 3 lat, 15 punktów.",
@@ -266,11 +266,11 @@
       "note": "Od 3 marca 2026 r. dla kierowców z prawem jazdy na okres próbny (do 1 roku) obowiązuje zerowa tolerancja alkoholu."
     },
     "pointsSystem": {
-      "title": "📊 Jak działa system punktów",
+      "title": "Jak działa system punktów",
       "text": "Limit dla kierowców z prawem jazdy krócej niż rok to <b>20 punktów</b>, dla doświadczonych kierowców — <b>24 punkty</b>. Przekroczenie limitu może skutkować utratą uprawnień. Każdy punkt wygasa automatycznie po <b>1 roku</b> od zapłaty mandatu. Od czerwca 2026 r. punktów za poważne wykroczenia, takie jak przejazd na czerwonym świetle czy używanie telefonu, nie można już zmniejszyć przez płatny kurs."
     },
     "courtRights": {
-      "title": "⚖️ Jeśli nie zgadzasz się z mandatem — Twoje prawa",
+      "title": "Jeśli nie zgadzasz się z mandatem — Twoje prawa",
       "text": "Nie musisz przyjąć mandatu zaproponowanego przez policję — jeśli się nie zgadzasz, masz prawo skierować sprawę do sądu. W sądzie kara może jednak być wyższa (nie ma ustawowej górnej granicy, w poważnych przypadkach do 30 000 zł), a koszty postępowania również spadną na Ciebie. Dlatego dobrze przemyśl tę decyzję."
     }
   },

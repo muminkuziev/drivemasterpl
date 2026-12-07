@@ -6,7 +6,6 @@ import { haptic } from '../telegram';
 import { pickText, useTranslation } from '../i18n/LocaleContext';
 import { useProtectedMedia } from '../useProtectedMedia';
 
-const TYPE_ICONS: Record<string, string> = { text: '📝', photo: '🖼', video: '🎥' };
 const LOCALE_FLAG: Record<string, string> = { uz: '🇺🇿', ru: '🇷🇺', en: '🇬🇧', pl: '🇵🇱', uk: '\u{1F1FA}\u{1F1E6}' };
 
 interface HistoryEntry {
@@ -92,7 +91,7 @@ export function TheoryQuiz() {
           ‹
         </button>
         <h1 className="text-lg font-bold flex-1" style={{ color: 'var(--dm-text)' }}>
-          {TYPE_ICONS[type ?? 'text']} {t(`theoryMenu.type.${type ?? 'text'}`)}
+          {t(`theoryMenu.type.${type ?? 'text'}`)}
         </h1>
         {history.length > 0 && (
           <span className="text-xs font-bold" style={{ color: 'var(--dm-text-muted)' }}>
@@ -117,7 +116,7 @@ export function TheoryQuiz() {
         <div className="flex-1 flex flex-col px-4 pb-6 overflow-y-auto">
           {current.question.category && (
             <p className="text-xs mb-2" style={{ color: 'var(--dm-gold)' }}>
-              🏷 {t(`theoryCategory.${current.question.category}`)}
+              {t(`theoryCategory.${current.question.category}`)}
             </p>
           )}
 
@@ -152,7 +151,7 @@ export function TheoryQuiz() {
             className="rounded-2xl p-4 mb-3"
             style={{ background: 'var(--dm-card)', border: '1px solid var(--dm-border)', boxShadow: 'var(--dm-shadow)' }}
           >
-            <p style={{ color: 'var(--dm-text)' }}>❓ {current.question.textPl}</p>
+            <p style={{ color: 'var(--dm-text)' }}>{current.question.textPl}</p>
             {locale !== 'pl' && (<p className="mt-1" style={{ color: 'var(--dm-text-muted)' }}>
               {locale === 'uk' && !current.question.textUk ? '\u{1F1F7}\u{1F1FA}' : flag}{' '}
               {pickText(locale, {
@@ -225,7 +224,7 @@ export function TheoryQuiz() {
                 border: current.selected ? 'none' : '1px solid var(--dm-border)',
               }}
             >
-              {t('common.next')} ➡️
+              {t('common.next')}
             </button>
           </div>
         </div>

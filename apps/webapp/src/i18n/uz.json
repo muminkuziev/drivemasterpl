@@ -116,7 +116,7 @@
   },
   "psychMenu": {
     "title": "Psixologiya",
-    "disclaimer": "⚠️ Oddiy <b>B toifa</b> guvohnomasi uchun psixologik ko'rik odatda shart emas — faqat professional haydovchilar (C/D), taksi, favqulodda transport va guvohnomasi bekor qilinganlar uchun majburiy. Quyidagi mashqlar — haqiqiy imtihon savollari emas, original psixomotor mashqlar.",
+    "disclaimer": "Oddiy <b>B toifa</b> guvohnomasi uchun psixologik ko'rik odatda shart emas — faqat professional haydovchilar (C/D), taksi, favqulodda transport va guvohnomasi bekor qilinganlar uchun majburiy. Quyidagi mashqlar — haqiqiy imtihon savollari emas, original psixomotor mashqlar.",
     "exercise": {
       "attention": "Diqqat mashqi",
       "reaction": "Reaksiya tezligi",
@@ -178,7 +178,7 @@
       "red": "Qizil",
       "yellow": "Sariq",
       "green": "Yashil",
-      "sound": "🔊 Tovush"
+      "sound": "Tovush"
     },
     "resultLabel": "ball · {{errors}} ta xato"
   },
@@ -193,11 +193,11 @@
   "profile": {
     "title": "Profil",
     "guest": "Mehmon",
-    "premium": "✅ To‘liq kirish · bepul",
+    "premium": "To‘liq kirish · bepul",
     "free": "Bepul foydalanuvchi",
     "buyPremiumTitle": "Premium sotib olish",
     "buyPremiumSubtitle": "66 zl — BLIK orqali",
-    "buyPremiumFeatures": "✅ 2105 ta teoriya savoli (matn, rasm, video)\n✅ 323 ta rasmiy yo'l belgisi\n✅ Psixologik ko'rik mashqlari\n✅ Bir martalik to'lov — cheksiz foydalanish",
+    "buyPremiumFeatures": "2105 ta teoriya savoli (matn, rasm, video)\n✅ 323 ta rasmiy yo'l belgisi\n✅ Psixologik ko'rik mashqlari\n✅ Bir martalik to'lov — cheksiz foydalanish",
     "buyPremiumPhonePlaceholder": "Telefon raqamingiz",
     "buyPremiumInstructions": "{{amount}} zlotni BLIK orqali {{phone}} raqamiga o'tkazing, so'ng shu yerga telefon raqamingizni kiritib yuboring. Admin tekshirib, premiumni yoqadi.",
     "buyPremiumSubmit": "Yubordim",
@@ -236,7 +236,7 @@
     "item2": { "title": "Ogohlantiruvchi uchburchak (trójkąt ostrzegawczy)", "text": "Har doim mashinada bo'lishi shart. Homologatsiyadan o'tgan, to'liq (barcha qismlari bilan) bo'lishi kerak — avariya holatida yo'lga qo'yish uchun ishlatiladi.", "law": "Rozporządzenie Ministra Infrastruktury — pojazdlarning texnik shartlari to'g'risida" },
     "item3": { "title": "Aks rangli jilet (kamizelka odblaskowa)", "text": "Mashinada saqlash shart emas. Lekin qorong'ida, aholi punktidan tashqarida mashinadan tushib yo'lda yoki yo'l chetida yursangiz — qonun bo'yicha siz \"piyoda\" hisoblanasiz va aks rangli element kiyish MAJBURIY bo'ladi.", "law": "Prawo o ruchu drogowym — piyodalarning aks rangli belgi taqishi to'g'risidagi qoida" },
     "item4": { "title": "Aptechka (apteczka)", "text": "Hozircha (2026-yil holatiga ko'ra) yengil avtomobillar uchun qonunan majburiy emas — faqat tavsiya etiladi. Infrastruktura vazirligi buni kelajakda majburiy qilishni muhokama qilmoqda, shuning uchun qoida o'zgarishi mumkin.", "law": "Hozirgi holat — majburiylik kiritilmagan (o'zgarishi kuzatilmoqda)" },
-    "fineNote": "⚠️ Yo'l nazorati vaqtida majburiy jihoz yetishmasa — 20 dan 500 zlotygacha jarima qo'llanilishi mumkin."
+    "fineNote": "Yo'l nazorati vaqtida majburiy jihoz yetishmasa — 20 dan 500 zlotygacha jarima qo'llanilishi mumkin."
   },
   "violations": {
     "title": "Xatolar va jarimalar",
@@ -257,7 +257,7 @@
     "speedRow8": "61–70 km/soat",
     "speedRow9": "71 km/soat va undan ko'p",
     "drunkDriving": {
-      "title": "🍺 Ichib haydash — bu oddiy mandat emas",
+      "title": "Ichib haydash — bu oddiy mandat emas",
       "intro": "Spirtli ichimlik ta'sirida haydash uchun politsiya joyida oddiy mandat bermaydi — ish har doim sudga boriladi, va daraja ikkiga bo'linadi:",
       "tier1Title": "0.2‰ – 0.5‰ (\"ichimlik iste'mol qilingan holat\") — huquqbuzarlik",
       "tier1Text": "2500–30 000 zł jarima, 6 oydan 3 yilgacha guvohnomadan mahrum qilish, 15 ball.",
@@ -266,11 +266,11 @@
       "note": "2026-yil 3-martdan sinov muddatidagi (guvohnoma 1 yildan kam) haydovchilar uchun spirtli ichimlikka nol-tolerantlik joriy qilindi."
     },
     "pointsSystem": {
-      "title": "📊 Ball tizimi qanday ishlaydi",
+      "title": "Ball tizimi qanday ishlaydi",
       "text": "Guvohnoma 1 yildan kam bo'lgan haydovchilar uchun limit — <b>20 ball</b>, tajribali haydovchilar uchun — <b>24 ball</b>. Limitdan oshsa, guvohnoma bekor qilinishi mumkin. Har bir ball jarima to'langan kundan boshlab <b>1 yil</b> o'tgach avtomatik o'chadi. 2026-yil iyun oyidan boshlab qizil svetofor va telefon kabi jiddiy buzilishlar uchun ballarni pullik kurs orqali kamaytirish endi mumkin emas."
     },
     "courtRights": {
-      "title": "⚖️ Mandatga rozi bo'lmasangiz — huquqingiz",
+      "title": "Mandatga rozi bo'lmasangiz — huquqingiz",
       "text": "Politsiya taklif qilgan mandatni (jarimani) qabul qilish shart emas — rozi bo'lmasangiz, ishni sudga berish huquqingiz bor. Lekin sudda jarima yuqori bo'lishi mumkin (qonunda yuqori chegara yo'q, og'ir holatlarda 30 000 zł gacha) va sud xarajatlari ham sizga yuklanadi. Shuning uchun bu qarorni yaxshilab o'ylab qabul qiling."
     }
   },

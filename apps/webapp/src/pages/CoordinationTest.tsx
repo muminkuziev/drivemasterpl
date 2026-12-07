@@ -113,7 +113,7 @@ export function CoordinationTest() {
           ‹
         </button>
         <h1 className="text-lg font-bold" style={{ color: 'var(--dm-text)' }}>
-          🧩 {t('coordination.title')}
+          {t('coordination.title')}
         </h1>
       </header>
 

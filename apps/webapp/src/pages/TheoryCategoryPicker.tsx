@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
+import { Glyph } from '../components/Glyph';
 import { useNavigate, useParams } from 'react-router-dom';
 import { fetchProfile, fetchTheoryCategories } from '../api';
 import type { TheoryCategory } from '../api';
 import { getTelegramId, haptic } from '../telegram';
 import { useTranslation } from '../i18n/LocaleContext';
 
-const TYPE_ICONS: Record<string, string> = { text: '📝', photo: '🖼', video: '🎥' };
 
 export function TheoryCategoryPicker() {
   const navigate = useNavigate();
@@ -47,7 +47,7 @@ export function TheoryCategoryPicker() {
           ‹
         </button>
         <h1 className="text-lg font-bold" style={{ color: 'var(--dm-text)' }}>
-          {TYPE_ICONS[type ?? 'text']} {t(`theoryMenu.type.${type ?? 'text'}`)}
+          {t(`theoryMenu.type.${type ?? 'text'}`)}
         </h1>
       </header>
 
@@ -78,7 +78,7 @@ export function TheoryCategoryPicker() {
             className="dm-press flex items-center gap-3 rounded-2xl px-4 py-3.5 text-left"
             style={{ background: 'var(--dm-card)', border: '1.5px solid var(--dm-gold)', boxShadow: 'var(--dm-shadow)' }}
           >
-            <span style={{ fontSize: 20 }}>🔀</span>
+            <span style={{ display: 'inline-flex', color: 'var(--dm-gold)' }}><Glyph name="shuffle" size={22} /></span>
             <span className="flex-1 font-semibold" style={{ color: 'var(--dm-text)' }}>
               {t('categoryPicker.mixed')}
             </span>

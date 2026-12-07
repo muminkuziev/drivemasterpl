@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router-dom';
+import { Glyph } from '../components/Glyph';
 import { useTranslation } from '../i18n/LocaleContext';
 
 const EXERCISES = [
@@ -25,7 +26,7 @@ export function PsychMenu() {
           ‹
         </button>
         <h1 className="text-lg font-bold" style={{ color: 'var(--dm-text)' }}>
-          🧠 {t('psychMenu.title')}
+          {t('psychMenu.title')}
         </h1>
       </header>
 
@@ -52,7 +53,7 @@ export function PsychMenu() {
               className="flex items-center justify-center rounded-xl shrink-0"
               style={{ width: 48, height: 48, background: 'var(--dm-bg-elevated)', fontSize: 24 }}
             >
-              {ex.icon}
+              <Glyph e={ex.icon} size={26} />
             </span>
             <span className="flex-1 font-semibold" style={{ color: 'var(--dm-text)' }}>
               {t(`psychMenu.exercise.${ex.key}`)}

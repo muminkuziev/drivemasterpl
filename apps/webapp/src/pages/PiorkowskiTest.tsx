@@ -89,7 +89,7 @@ export function PiorkowskiTest() {
           ‹
         </button>
         <h1 className="text-lg font-bold" style={{ color: 'var(--dm-text)' }}>
-          🎯 {t('piorkowski.title')}
+          {t('piorkowski.title')}
         </h1>
       </header>
 

@@ -32,7 +32,7 @@ export function Roadmap() {
           ‹
         </button>
         <h1 className="text-lg font-bold" style={{ color: 'var(--dm-text)' }}>
-          🗺 {t('roadmap.title')}
+          {t('roadmap.title')}
         </h1>
       </header>
 
@@ -60,7 +60,7 @@ export function Roadmap() {
                 </p>
                 {step.hasNote && (
                   <p className="text-xs mt-0.5" style={{ color: 'var(--dm-orange)' }}>
-                    ⚠️ {t(`roadmap.${step.key}.note`)}
+                    {t(`roadmap.${step.key}.note`)}
                   </p>
                 )}
                 <p className="text-xs mt-1" style={{ color: 'var(--dm-text-muted)', lineHeight: 1.5 }}>

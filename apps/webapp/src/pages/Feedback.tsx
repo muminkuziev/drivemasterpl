@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router-dom';
+import { Glyph } from '../components/Glyph';
 import { haptic, openTelegramUser } from '../telegram';
 import { useTranslation } from '../i18n/LocaleContext';
 
@@ -19,7 +20,7 @@ export function Feedback() {
           ‹
         </button>
         <h1 className="text-lg font-bold" style={{ color: 'var(--dm-text)' }}>
-          💬 {t('feedback.title')}
+          {t('feedback.title')}
         </h1>
       </header>
 
@@ -46,7 +47,7 @@ export function Feedback() {
             className="flex items-center justify-center rounded-full shrink-0"
             style={{ width: 48, height: 48, background: 'var(--dm-bg-elevated)', fontSize: 24 }}
           >
-            🧑‍💼
+            <Glyph name="work" size={24} />
           </span>
           <span className="flex-1">
             <span className="block font-semibold" style={{ color: 'var(--dm-text)' }}>

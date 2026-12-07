@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Glyph } from '../components/Glyph';
 import { useNavigate, useParams } from 'react-router-dom';
 import { fetchRoadSign } from '../api';
 import type { RoadSignDetail } from '../api';
@@ -77,7 +78,7 @@ export function SignDetail() {
             ) : sign.category === 'traffic_controller' ? (
               <TrafficControllerDiagram code={sign.code} />
             ) : (
-              <span style={{ fontSize: 64 }}>🚧</span>
+              <span style={{ display: 'inline-flex', color: 'var(--dm-text-muted)' }}><Glyph name="cone" size={64} /></span>
             )}
           </div>
 

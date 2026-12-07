@@ -94,7 +94,7 @@ export function AttentionTest() {
           ‹
         </button>
         <h1 className="text-lg font-bold" style={{ color: 'var(--dm-text)' }}>
-          🔎 {t('attention.title')}
+          {t('attention.title')}
         </h1>
       </header>
 

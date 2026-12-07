@@ -132,7 +132,7 @@ export function KrzyzowyTest() {
           ‹
         </button>
         <h1 className="text-lg font-bold" style={{ color: 'var(--dm-text)' }}>
-          🧠 {t('krzyzowy.title')}
+          {t('krzyzowy.title')}
         </h1>
       </header>
 

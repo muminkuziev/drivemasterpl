@@ -53,7 +53,7 @@ export function WordCenters() {
           ‹
         </button>
         <h1 className="text-lg font-bold" style={{ color: 'var(--dm-text)' }}>
-          🏢 {t('wordCenters.title')}
+          {t('wordCenters.title')}
         </h1>
       </header>
 
@@ -123,7 +123,7 @@ export function WordCenters() {
                   className="dm-press inline-block mt-2 text-sm font-semibold"
                   style={{ color: 'var(--dm-gold)' }}
                 >
-                  🌐 {t('wordCenters.website')}
+                  {t('wordCenters.website')}
                 </a>
               )}
             </div>

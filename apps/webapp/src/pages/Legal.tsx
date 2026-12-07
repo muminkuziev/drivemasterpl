@@ -20,7 +20,7 @@ export function Legal() {
           ‹
         </button>
         <h1 className="text-lg font-bold" style={{ color: 'var(--dm-text)' }}>
-          📄 {content.title}
+          {content.title}
         </h1>
       </header>
 

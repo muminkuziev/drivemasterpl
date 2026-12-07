@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Glyph } from '../components/Glyph';
 import { useNavigate } from 'react-router-dom';
 import { multiRoundAddRound, multiRoundFinish, multiRoundStart } from '../api';
 import { playBeep } from '../beep';
@@ -107,7 +108,7 @@ export function SignalTest() {
           ‹
         </button>
         <h1 className="text-lg font-bold" style={{ color: 'var(--dm-text)' }}>
-          🚨 {t('signal.title')}
+          {t('signal.title')}
         </h1>
       </header>
 
@@ -145,7 +146,7 @@ export function SignalTest() {
           >
             {phase === 'active' && signal ? (
               signal.key === 'sound' ? (
-                <span style={{ fontSize: 48 }}>🔊</span>
+                <span style={{ display: 'inline-flex' }}><Glyph name="sound" size={48} /></span>
               ) : (
                 <div
                   className="rounded-full"

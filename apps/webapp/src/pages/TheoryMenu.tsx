@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router-dom';
+import { Glyph } from '../components/Glyph';
 import { BottomNav } from '../components/BottomNav';
 import { useTranslation } from '../i18n/LocaleContext';
 
@@ -23,7 +24,7 @@ export function TheoryMenu() {
           ‹
         </button>
         <h1 className="text-lg font-bold" style={{ color: 'var(--dm-text)' }}>
-          📘 {t('theoryMenu.title')}
+          {t('theoryMenu.title')}
         </h1>
       </header>
 
@@ -44,7 +45,7 @@ export function TheoryMenu() {
               className="flex items-center justify-center rounded-xl shrink-0"
               style={{ width: 48, height: 48, background: 'var(--dm-bg-elevated)', fontSize: 24 }}
             >
-              {type.icon}
+              <Glyph e={type.icon} size={26} />
             </span>
             <span className="flex-1 font-semibold" style={{ color: 'var(--dm-text)' }}>
               {t(`theoryMenu.type.${type.key}`)}

@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router-dom';
+import { Glyph } from '../components/Glyph';
 import { useTranslation } from '../i18n/LocaleContext';
 
 interface EquipmentItem {
@@ -35,7 +36,7 @@ export function Equipment() {
           ‹
         </button>
         <h1 className="text-lg font-bold" style={{ color: 'var(--dm-text)' }}>
-          🧯 {t('equipment.title')}
+          {t('equipment.title')}
         </h1>
       </header>
 
@@ -49,7 +50,7 @@ export function Equipment() {
               style={{ background: 'var(--dm-card)', border: '1px solid var(--dm-border)', boxShadow: 'var(--dm-shadow)' }}
             >
               <div className="flex items-center gap-2 mb-1.5">
-                <span style={{ fontSize: 20 }}>{item.icon}</span>
+                <span style={{ fontSize: 20 }}><Glyph e={item.icon} size={26} /></span>
                 <span className="font-semibold text-sm flex-1" style={{ color: 'var(--dm-text)' }}>
                   {t(`equipment.${item.key}.title`)}
                 </span>
@@ -64,7 +65,7 @@ export function Equipment() {
                 {t(`equipment.${item.key}.text`)}
               </p>
               <p className="text-xs italic" style={{ color: '#6b7690' }}>
-                📜 {t(`equipment.${item.key}.law`)}
+                {t(`equipment.${item.key}.law`)}
               </p>
             </div>
           );
