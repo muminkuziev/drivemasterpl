@@ -23,7 +23,7 @@ const CONTACT_URL = 'https://t.me/founder_mk';
 const CITIES = ['Warszawa', 'Kraków', 'Wrocław', 'Poznań', 'Gdańsk', 'Łódź'];
 const TODAY = new Date().toISOString().slice(0, 10);
 
-const css = readFileSync(join(HERE, 'landing.css'), 'utf8').replace(/\n+/g, '\n').trim();
+const css = [readFileSync(join(HERE, 'fonts.css'), 'utf8'), readFileSync(join(HERE, 'landing.css'), 'utf8')].join('\n').replace(/\n+/g, '\n').trim();
 const T = Object.fromEntries(
   LANGS.map((l) => [l, JSON.parse(readFileSync(join(HERE, 'i18n', `${l}.json`), 'utf8'))]),
 );
@@ -33,7 +33,33 @@ const esc = (s) =>
 const url = (l) => `${ORIGIN}/${l}/`;
 
 // Same speedometer as the approved design (needle at 68 of 74, pass zone 68-74).
-const dial = (t) => `<svg viewBox="0 0 240 200" width="220" height="183" role="img" aria-label="${esc(t.features.dialAria)}"><path d="M52.1 179.9 A96 96 0 1 1 187.9 179.9" fill="none" stroke="#8A8F98" stroke-width="5" stroke-linecap="round"/><path d="M208.3 149.7 A96 96 0 0 1 187.9 179.9" fill="none" stroke="var(--dial)" stroke-width="9" stroke-linecap="round"/><path d="M57.8 174.2 L67.7 164.3 M50.4 165.8 L55.9 161.5 M44.1 156.5 L50.1 153.0 M39.1 146.5 L45.5 143.8 M35.3 136.0 L42.1 134.1 M33.0 125.0 L46.8 123.0 M32.0 113.9 L39.0 113.7 M32.5 102.7 L39.5 103.4 M34.4 91.6 L41.2 93.3 M37.7 80.9 L44.2 83.4 M42.3 70.7 L54.6 77.3 M48.2 61.2 L53.9 65.2 M55.2 52.5 L60.3 57.2 M63.3 44.7 L67.8 50.1 M72.3 38.1 L76.1 43.9 M82.1 32.6 L88.1 45.2 M92.5 28.4 L94.6 35.1 M103.3 25.6 L104.6 32.5 M114.4 24.2 L114.8 31.2 M125.6 24.2 L125.2 31.2 M136.7 25.6 L134.1 39.3 M147.5 28.4 L145.4 35.1 M157.9 32.6 L154.9 38.9 M167.7 38.1 L163.9 43.9 M176.7 44.7 L172.2 50.1 M184.8 52.5 L174.5 61.9 M191.8 61.2 L186.1 65.2 M197.7 70.7 L191.5 74.0 M202.3 80.9 L195.8 83.4 M205.6 91.6 L198.8 93.3 M207.5 102.7 L193.6 104.2 M208.0 113.9 L201.0 113.7 M207.0 125.0 L200.1 124.0 M204.7 136.0 L197.9 134.1 M200.9 146.5 L194.5 143.8 M195.9 156.5 L183.8 149.5 M189.6 165.8 L184.1 161.5 M182.2 174.2 L177.3 169.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".75"/><g font-size="12" font-weight="600" fill="currentColor" text-anchor="middle"><text x="77.6" y="158.4">0</text><text x="60.7" y="124.9">10</text><text x="67.0" y="87.9">20</text><text x="94.1" y="61.9">30</text><text x="131.4" y="57.1">40</text><text x="164.2" y="75.4">50</text><text x="179.7" y="109.6">60</text><text x="171.7" y="146.4">70</text></g><path d="M105.3 105.7 L184.4 139.5" stroke="var(--dial)" stroke-width="5" stroke-linecap="round"/><circle cx="120" cy="112" r="11" fill="currentColor"/><circle cx="120" cy="112" r="4" fill="var(--dial)"/><text x="120" y="164" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="2" fill="currentColor" opacity=".7">${esc(t.features.dialWord)}</text></svg>`;
+function dial(t, size = 260) {
+  const MAX = 74, PASS = 68, V = 68, A0 = 135, A1 = 405;
+  const ang = (x) => A0 + ((A1 - A0) * x) / MAX;
+  const pt = (a, r) => [120 + r * Math.cos((a * Math.PI) / 180), 120 + r * Math.sin((a * Math.PI) / 180)];
+  const f = (n) => n.toFixed(1);
+  const arc = (x0, x1, r) => { const [ax, ay] = pt(ang(x0), r); const [bx, by] = pt(ang(x1), r); return `M${f(ax)} ${f(ay)} A${r} ${r} 0 ${ang(x1) - ang(x0) > 180 ? 1 : 0} 1 ${f(bx)} ${f(by)}`; };
+  const minor = [], major = [];
+  for (let x = 0; x <= MAX; x += 2) { const m = x % 10 === 0; const [ax, ay] = pt(ang(x), 84); const [bx, by] = pt(ang(x), 84 - (m ? 9 : 5)); (m ? major : minor).push(`M${f(ax)} ${f(ay)} L${f(bx)} ${f(by)}`); }
+  let nums = '';
+  for (let x = 0; x <= 70; x += 10) { const [nx, ny] = pt(ang(x), 64); nums += `<text x="${f(nx)}" y="${f(ny + 3.5)}">${x}</text>`; }
+  const a = ang(V); const [tx, ty] = pt(a, 90); const [bx, by] = pt(a, 38); const [lx, ly] = pt(a + 90, 2.6); const [rx, ry] = pt(a - 90, 2.6); const [ex, ey] = pt(a, 92);
+  return `<svg viewBox="0 0 240 240" width="${size}" height="${size}" role="img" aria-label="${esc(t.features.dialAria)}"><defs><radialGradient id="db" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="#1F3768"/><stop offset=".7" stop-color="#0E1B3D"/><stop offset="1" stop-color="#070F26"/></radialGradient><linearGradient id="dp" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2F6BFF"/><stop offset=".6" stop-color="#22B8FF"/><stop offset="1" stop-color="#5CF0FF"/></linearGradient><radialGradient id="dh" cx="50%" cy="35%" r="65%"><stop offset="0" stop-color="#22345E"/><stop offset="1" stop-color="#0A1430"/></radialGradient><filter id="dg" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><circle cx="120" cy="120" r="118" fill="url(#db)"/><circle cx="120" cy="120" r="117" fill="none" stroke="#FFFFFF" stroke-opacity=".14" stroke-width="2"/><path d="${arc(0, MAX, 96)}" fill="none" stroke="#1D2E55" stroke-width="10" stroke-linecap="round"/><path d="${arc(0, V, 96)}" fill="none" stroke="url(#dp)" stroke-width="10" stroke-linecap="round" filter="url(#dg)"/><path d="${arc(PASS, MAX, 108)}" fill="none" stroke="#FFB020" stroke-width="4" stroke-linecap="round" filter="url(#dg)"/><path d="${minor.join(' ')}" stroke="#8FA6D6" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/><path d="${major.join(' ')}" stroke="#FFFFFF" stroke-opacity=".9" stroke-width="2.4" stroke-linecap="round"/><g font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#C7D5F2" text-anchor="middle">${nums}</g><path d="M${f(bx + lx - 120)} ${f(by + ly - 120)} L${f(tx)} ${f(ty)} L${f(bx + rx - 120)} ${f(by + ry - 120)} Z" fill="#FF5A5F" filter="url(#dg)"/><circle cx="${f(ex)}" cy="${f(ey)}" r="4" fill="#FFFFFF" filter="url(#dg)"/><circle cx="120" cy="120" r="36" fill="url(#dh)" stroke="#FFFFFF" stroke-opacity=".12" stroke-width="1.5"/><text x="120" y="127" text-anchor="middle" font-family="Manrope, Inter, sans-serif" font-size="27" font-weight="800" fill="#FFFFFF">${V}</text><text x="120" y="142" text-anchor="middle" font-family="Inter, sans-serif" font-size="8" font-weight="700" fill="#8FB4FF">/ ${MAX}</text><text x="120" y="198" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="800" letter-spacing="2.4" fill="#5CF0FF">${esc(t.features.dialWord)}</text></svg>`;
+}
+const MARK = '<span class="mark" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 32 32"><path d="M5 23a11 11 0 1 1 22 0" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/><path d="M24.5 18.5a11 11 0 0 1 2.5 4.5" fill="none" stroke="#FFC94D" stroke-width="3.4" stroke-linecap="round"/><path d="M16 23l6.5-6.5" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="23" r="2.6" fill="#FFC94D"/></svg></span>';
+const IC = {
+  book: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M8 7h7"/>',
+  refresh: '<path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/>',
+  timer: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/>',
+  check: '<path d="M5 12l5 5 9-10"/>',
+  x: '<path d="M6 6l12 12M18 6L6 18"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/>',
+  download: '<path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/>',
+  telegram: '<path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/><path d="M9 13l12-9"/>',
+};
+const ico = (k, s = 24) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
+const SIGN_A7 = '<svg class="fl a7" width="96" height="96" viewBox="0 0 64 64" aria-hidden="true"><path d="M4 8h56L32 58z" fill="#FFFFFF" stroke="#D62828" stroke-width="6" stroke-linejoin="round"/><path d="M16 14h32L32 42z" fill="#FFD23F"/></svg>';
+const SIGN_50 = '<svg class="fl b33" width="92" height="92" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#FFFFFF" stroke="#D62828" stroke-width="7"/><text x="32" y="41" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="24" fill="#0F2440">50</text></svg>';
 
 const sun = '<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
 const moon = '<svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
@@ -74,8 +100,9 @@ function head(t, { title, description, canonical, robots, extra = '' }) {
 ${robots ? `<meta name="robots" content="${robots}">\n` : ''}${canonical ? `<link rel="canonical" href="${canonical}">\n` : ''}${extra}<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F1113" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/roboto-condensed-800.woff" as="font" type="font/woff" crossorigin>
-<link rel="preload" href="/fonts/inter-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/fonts/manrope-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/img/car-fast.webp" as="image" fetchpriority="high">
 ${themeHead}
 <style>
 ${css}
@@ -87,15 +114,15 @@ function nav(t) {
   const langs = LANGS.map(
     (l) => `<a href="/${l}/" hreflang="${l}" lang="${l}"${l === t.lang ? ' aria-current="page"' : ''} title="${esc(LANG_NAMES[l])}">${l.toUpperCase()}</a>`,
   ).join('');
-  return `<header class="wrap"><nav class="top" aria-label="DriveMaster AI">
-<a href="/${t.lang}/" class="logo">DriveMaster <span>AI</span></a>
+  return `<nav class="top wrap" aria-label="DriveMaster AI">
+<a href="/${t.lang}/" class="logo">${MARK}DriveMaster <span>AI</span></a>
 <a href="#how" class="nl">${esc(t.nav.how)}</a>
 <a href="#features" class="nl">${esc(t.nav.features)}</a>
 <a href="#faq" class="nl">${esc(t.nav.faq)}</a>
 <div class="langs" role="group" aria-label="${esc(t.nav.langs)}">${langs}</div>
 <button type="button" class="theme" id="theme" aria-label="${esc(t.nav.theme)}" aria-pressed="false">${sun}${moon}</button>
-<a href="${START_URL}" class="btn btn-a">${esc(t.nav.cta)}</a>
-</nav></header>`;
+<a href="${START_URL}" class="btn btn-w">${esc(t.nav.cta)}</a>
+</nav>`;
 }
 
 function landing(t) {
@@ -124,34 +151,38 @@ ${LANGS.filter((l) => l !== L).map((l) => `<meta property="og:locale:alternate" 
   })}
 <body>
 <a class="skip" href="#main">${esc(t.skip)}</a>
+<header class="hero-wrap">
+<img class="hero-bg" src="/img/car-fast.webp" alt="" width="1600" height="1067" fetchpriority="high">
+<div class="hero-shade"></div>
 ${nav(t)}
-<main id="main" class="wrap">
-<section class="hero" id="top">
+<section class="hero wrap" id="top">
 <div class="hero-t">
 <p class="badge">${esc(t.hero.badge)}</p>
 <h1>${esc(t.hero.h1)}</h1>
 <p class="lead">${esc(t.hero.lead)}</p>
-<div class="row">${WEB_START_READY ? `<a href="${APP_URL}" class="btn btn-a">${esc(t.hero.web)}</a><a href="${BOT_URL}" class="btn btn-o" rel="noopener">${esc(t.hero.tg)}</a>` : `<a href="${BOT_URL}" class="btn btn-a" rel="noopener">${esc(t.hero.tg)}</a>`}</div>
+<div class="row">${WEB_START_READY ? `<a href="${APP_URL}" class="btn btn-w">${esc(t.hero.web)}</a><a href="${BOT_URL}" class="btn btn-o" rel="noopener">${ico('telegram', 20)}${esc(t.hero.tg)}</a>` : `<a href="${BOT_URL}" class="btn btn-w" rel="noopener">${esc(t.hero.tg)}</a>`}</div>
 <p class="note">${esc(t.hero.note)}</p>
 </div>
-<figure class="phone" aria-label="${esc(t.mock.label)}" style="margin:0">
+<div class="phone-wrap">${SIGN_50}${SIGN_A7}<figure class="phone" aria-label="${esc(t.mock.label)}" style="margin:0">
 <div class="ph-top" aria-hidden="true"><span>${esc(t.mock.counter)}</span><span>00:20</span></div>
 <div class="bar" aria-hidden="true"><i style="width:22%"></i></div>
 <p class="q" lang="pl">Czy w obszarze zabudowanym dopuszczalna prędkość wynosi 50 km/h?</p>
 <p class="gl"${glossLang}>${esc(t.mock.gloss)}</p>
 <div class="yn" lang="pl" aria-hidden="true"><span class="y">TAK</span><span class="n">NIE</span></div>
 <figcaption class="sample">${esc(t.mock.sample)}</figcaption>
-</figure>
+</figure></div>
 </section>
+</header>
+<main id="main" class="wrap">
 <section class="sec" id="how" aria-labelledby="h-how">
 <h2 id="h-how">${esc(t.how.h2)}</h2>
-<div class="steps">${t.how.steps.map((s) => `<div class="step"><h3 class="h">${esc(s.t)}</h3><p>${esc(s.d)}</p></div>`).join('')}</div>
+<div class="steps">${t.how.steps.map((s, i) => `<div class="step"><span class="gi">${ico(['book', 'refresh', 'timer', 'check'][i])}</span><h3 class="h">${esc(s.t)}</h3><p>${esc(s.d)}</p></div>`).join('')}</div>
 </section>
 <section class="stats" aria-label="DriveMaster AI">${t.stats.map((s) => `<div class="stat"><b>${esc(s.n)}</b><span>${esc(s.l)}</span></div>`).join('')}</section>
 <section class="sec feats" id="features" aria-labelledby="h-feat">
 <h2 id="h-feat">${esc(f.h2)}</h2>
-<div class="feat"><div class="ft"><h3>${esc(f.sim.h)}</h3><p>${esc(f.sim.p)}</p></div><div class="box dial">${dial(t)}<div class="v">68 <span>${esc(f.dialUnit)}</span></div></div></div>
-<div class="feat rev"><div class="box bars"><small>${esc(f.sampleView)}</small>${bars}</div><div class="ft"><h3>${esc(f.mist.h)}</h3><p>${esc(f.mist.p)}</p></div></div>
+<div class="feat"><div class="ft"><h3>${esc(f.sim.h)}</h3><p>${esc(f.sim.p)}</p></div><div class="box dial">${dial(t)}</div></div>
+<div class="feat rev"><div class="box bars"><img class="shot" src="/img/street.webp" alt="" width="900" height="481" loading="lazy"><small>${esc(f.sampleView)}</small>${bars}</div><div class="ft"><h3>${esc(f.mist.h)}</h3><p>${esc(f.mist.p)}</p></div></div>
 <div class="feat"><div class="ft"><h3>${esc(f.ai.h)}</h3><p>${esc(f.ai.p)}</p></div><div class="box chat"><p class="me">${esc(f.chatQ)}</p><p class="ai">${esc(f.chatA)}</p></div></div>
 </section>
 <section class="sec" aria-labelledby="h-cmp">
@@ -160,7 +191,7 @@ ${nav(t)}
 </section>
 <section class="sec" aria-labelledby="h-dev">
 <h2 id="h-dev">${esc(t.devices.h2)}</h2>
-<div class="cards">${t.devices.items.map((d) => `<div class="dev"><h3>${esc(d.h)}</h3><p>${esc(d.p)}</p></div>`).join('')}</div>
+<div class="cards">${t.devices.items.map((d, i) => `<div class="dev"><span class="gi">${ico(['globe', 'download', 'telegram'][i])}</span><h3>${esc(d.h)}</h3><p>${esc(d.p)}</p></div>`).join('')}</div>
 </section>
 <section class="sec faq" id="faq" aria-labelledby="h-faq">
 <h2 id="h-faq">${esc(t.faq.h2)}</h2>
@@ -206,7 +237,7 @@ function notFound() {
   }).join('\n');
   return `${head(t, { title: `404 · ${t.nf.title} | DriveMaster AI`, description: t.nf.text, robots: 'noindex' })}
 <body>
-<header class="wrap"><nav class="top" aria-label="DriveMaster AI"><a href="/" class="logo">DriveMaster <span>AI</span></a><button type="button" class="theme" id="theme" aria-label="${esc(t.nav.theme)}" aria-pressed="false">${sun}${moon}</button></nav></header>
+<header class="wrap"><nav class="top plain" aria-label="DriveMaster AI"><a href="/" class="logo">${MARK}DriveMaster <span>AI</span></a><button type="button" class="theme" id="theme" aria-label="${esc(t.nav.theme)}" aria-pressed="false">${sun}${moon}</button></nav></header>
 <main class="wrap" style="padding:40px 24px 80px">
 ${blocks}
 </main>

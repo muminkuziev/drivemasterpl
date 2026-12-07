@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import '../splash.css';
 import { hasStoredLocale, haptic } from '../telegram';
 import { useTranslation, type Locale } from '../i18n/LocaleContext';
+import { BrandMark } from '../components/BrandMark';
 
 type FlagName = 'uz' | 'ru' | 'en' | 'pl' | 'ua';
 
@@ -97,7 +98,9 @@ export function Splash() {
   return (
     <div className="dms dm-enter">
       <div className="dms-hero">
-        <span className="dms-logo" aria-hidden="true">DM</span>
+        <span className="dms-logo" aria-hidden="true">
+          <BrandMark size={56} />
+        </span>
         <h1 className="dms-title">
           DriveMaster <span>AI</span>
         </h1>

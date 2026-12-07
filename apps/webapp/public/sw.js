@@ -1,5 +1,5 @@
 /* DriveMaster AI service worker (scope /app/). Bump VERSION to drop old caches. */
-const VERSION = 'dm-v1';
+const VERSION = 'dm-v2';
 const SHELL = `${VERSION}-shell`;
 const RUNTIME = `${VERSION}-runtime`;
 const MEDIA = `${VERSION}-media`;

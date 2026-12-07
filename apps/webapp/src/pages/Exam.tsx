@@ -1,3 +1,5 @@
+import { Speedometer } from '../components/Speedometer';
+import { saveLastResult } from '../lastResult';
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { answerExam, confirmExam, ExamError, finishExam, startExam } from '../api';
@@ -196,6 +198,9 @@ export function Exam() {
     setExam(s);
     setBusy(false);
     if (s.finished || !s.current) {
+      if (s.mode !== 'practice' && s.result) {
+        saveLastResult({ score: s.result.score, maxScore: s.result.maxScore, passed: s.result.passed, at: Date.now() });
+      }
       setPhase('result');
       return;
     }
@@ -404,9 +409,17 @@ export function Exam() {
               </>
             ) : (
               <>
-                <p className="text-4xl font-bold" style={{ color: r.passed ? 'var(--dm-success)' : 'var(--dm-error)' }}>
-                  {r.score} / {r.maxScore}
-                </p>
+                <div className="dx-speedo">
+                  <Speedometer
+                    value={r.score}
+                    max={r.maxScore}
+                    pass={exam.passScore}
+                    size={210}
+                    label={t('exam.result').toUpperCase()}
+                    passLabel={`${t('exam.passNeeded')}: ${exam.passScore}`.toUpperCase()}
+                    ariaLabel={`${t('exam.result')}: ${r.score} / ${r.maxScore}`}
+                  />
+                </div>
                 <p className="mt-1 font-bold" style={{ color: r.passed ? 'var(--dm-success)' : 'var(--dm-error)' }}>
                   {r.passed ? `✅ ${t('exam.passed')}` : `❌ ${t('exam.failed')}`}
                 </p>
