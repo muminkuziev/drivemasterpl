@@ -8,6 +8,7 @@ import { AdminModule } from './admin/admin.module';
 import { WebappModule } from './webapp/webapp.module';
 import { PsychTestsModule } from './psych-tests/psych-tests.module';
 import { MEDIA_ROOT_DIR } from './content/media-root.util';
+import { LandingModule } from './landing/landing.module';
 
 @Module({
   imports: [
@@ -15,13 +16,13 @@ import { MEDIA_ROOT_DIR } from './content/media-root.util';
     ServeStaticModule.forRoot(
       { rootPath: MEDIA_ROOT_DIR, serveRoot: '/media' },
       { rootPath: join(__dirname, '..', '..', 'public-app'), serveRoot: '/app' },
-      { rootPath: join(__dirname, '..', '..', 'public') },
     ),
     PrismaModule,
     BotModule,
     AdminModule,
     WebappModule,
     PsychTestsModule,
+    LandingModule,
   ],
 })
 export class AppModule {}

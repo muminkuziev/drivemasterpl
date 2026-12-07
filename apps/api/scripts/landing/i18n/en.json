@@ -1,0 +1,184 @@
+{
+  "lang": "en",
+  "ogLocale": "en_GB",
+  "title": "Polish driving theory test in English — free WORD exam practice",
+  "description": "2105 official questions, 323 road signs and a simulator that follows the real WORD rules. Question in Polish, explanation in English, Uzbek or Russian. Completely free, no sign-up.",
+  "skip": "Skip to main content",
+  "nav": {
+    "how": "How it works",
+    "features": "Features",
+    "faq": "FAQ",
+    "cta": "Start free",
+    "langs": "Language",
+    "theme": "Light or dark mode"
+  },
+  "hero": {
+    "badge": "Based on the official catalogue 05/2026 · Category B",
+    "h1": "Questions in Polish. Explanations in your language.",
+    "lead": "A simulator with 2105 official questions, 323 road signs and the WORD exam rules. In Uzbek, Russian and English, with the Polish original always alongside.",
+    "web": "Start in your browser",
+    "tg": "Open in Telegram",
+    "note": "Start without signing up. Completely free. Installs on your phone as an app."
+  },
+  "mock": {
+    "counter": "QUESTION 7 / 32",
+    "gloss": "Is the speed limit in a built-up area 50 km/h?",
+    "sample": "Sample question",
+    "label": "Sample question in the app"
+  },
+  "how": {
+    "h2": "Start → WORD",
+    "steps": [
+      {
+        "t": "Learn",
+        "d": "Questions by topic, with translation"
+      },
+      {
+        "t": "Practise",
+        "d": "Mistakes show at once, with an explanation"
+      },
+      {
+        "t": "Simulator",
+        "d": "A test under the official rules"
+      },
+      {
+        "t": "WORD",
+        "d": "Walk into the real exam ready"
+      }
+    ]
+  },
+  "stats": [
+    {
+      "n": "2105",
+      "l": "official theory questions"
+    },
+    {
+      "n": "323",
+      "l": "road signs"
+    },
+    {
+      "n": "5",
+      "l": "languages: UZ · RU · EN · PL · UK"
+    },
+    {
+      "n": "0 zł",
+      "l": "completely free"
+    }
+  ],
+  "features": {
+    "h2": "Three things that get you to the exam",
+    "sim": {
+      "h": "A simulator like the real exam",
+      "p": "32 questions, 25 minutes, a separate time limit per question, no going back. Scored out of 74 points, pass mark 68."
+    },
+    "dialAria": "Score gauge drawn as a speedometer: needle at 68 of 74 points, the pass mark",
+    "dialWord": "SCORE",
+    "dialUnit": "/ 74 points",
+    "mist": {
+      "h": "Learning from mistakes",
+      "p": "Wrong answers are collected by topic and asked again until you get them right. You can see which topic is weak."
+    },
+    "sampleView": "Sample view",
+    "bars": [
+      "Right of way",
+      "Road signs",
+      "First aid"
+    ],
+    "ai": {
+      "h": "AI helper and Polish glossary",
+      "p": "Ask in your own language why a question has that answer. Polish exam terms are saved with their translation."
+    },
+    "chatQ": "Why do I have to give way here?",
+    "chatA": "Because sign A-7 is there: it tells you to give way to traffic on the main road."
+  },
+  "compare": {
+    "h2": "How it differs from a typical test app",
+    "otherH": "Typical test apps",
+    "other": [
+      "Most are in Polish only",
+      "The full database is paid or full of ads",
+      "No explanation for a wrong answer, or only in Polish"
+    ],
+    "ours": [
+      "Polish original with Uzbek, Russian and English translation side by side",
+      "All questions, signs and the simulator are free",
+      "Every mistake explained in your language"
+    ]
+  },
+  "devices": {
+    "h2": "One account, three places",
+    "items": [
+      {
+        "h": "Website",
+        "p": "In a computer or phone browser, no Telegram needed."
+      },
+      {
+        "h": "App (PWA)",
+        "p": "Installs on the Android and iPhone home screen; questions open even offline."
+      },
+      {
+        "h": "Telegram",
+        "p": "The existing bot and Mini App. Your results are the same everywhere."
+      }
+    ]
+  },
+  "faq": {
+    "h2": "Frequently asked questions",
+    "items": [
+      {
+        "q": "Is it really free?",
+        "a": "Yes. All questions, road signs, the simulator and the psychological tests are free."
+      },
+      {
+        "q": "Does it work without Telegram?",
+        "a": "Yes. Use it on the website or in the installed app. Telegram is optional."
+      },
+      {
+        "q": "Are the questions official?",
+        "a": "The questions come from the catalogue published by the Polish Ministry of Infrastructure."
+      },
+      {
+        "q": "In which language do I take the exam?",
+        "a": "In Poland the theory exam is held in Polish, English, German and Ukrainian. That is why the original always sits next to the translation."
+      }
+    ]
+  },
+  "cta": {
+    "h2": "Start today with your first 20 questions",
+    "btn": "Start free"
+  },
+  "hub": {
+    "topicsH": "Topics",
+    "topics": [
+      "Right of way",
+      "Speed limits",
+      "Overtaking",
+      "First aid",
+      "All topics"
+    ],
+    "signsH": "Road signs",
+    "signs": [
+      "Warning (A)",
+      "Prohibition (B)",
+      "Mandatory (C)",
+      "Information (D)",
+      "All 323 signs"
+    ],
+    "wordH": "WORD centres",
+    "langsH": "Languages"
+  },
+  "footer": {
+    "src": "DriveMaster AI · Question source: Polish Ministry of Infrastructure catalogue",
+    "terms": "Terms of use",
+    "privacy": "Privacy",
+    "contact": "Contact"
+  },
+  "nf": {
+    "title": "Page not found",
+    "text": "This page does not exist or has moved.",
+    "back": "Go to the home page"
+  },
+  "schema": {
+    "appDesc": "Preparation for the Polish category B driving theory exam: official questions, road signs and a WORD simulator, with translation."
+  }
+}

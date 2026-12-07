@@ -1,7 +1,9 @@
 User-agent: *
 Allow: /
-Disallow: /admin/
+Disallow: /admin
+Disallow: /admin.html
 Disallow: /api/
 Disallow: /app/
+Disallow: /media/
 
 Sitemap: https://www.drivemasterai.pl/sitemap.xml

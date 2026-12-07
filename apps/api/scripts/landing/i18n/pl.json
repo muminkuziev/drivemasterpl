@@ -1,0 +1,185 @@
+{
+  "lang": "pl",
+  "ogLocale": "pl_PL",
+  "title": "Testy na prawo jazdy dla obcokrajowców — darmowe przygotowanie do egzaminu WORD",
+  "description": "2105 oficjalnych pytań, 323 znaki drogowe i symulator zgodny z zasadami egzaminu w WORD. Pytanie po polsku, wyjaśnienie po uzbecku, rosyjsku lub angielsku. Całkowicie za darmo, bez rejestracji.",
+  "skip": "Przejdź do treści",
+  "nav": {
+    "how": "Jak to działa",
+    "features": "Funkcje",
+    "faq": "Pytania",
+    "cta": "Zacznij za darmo",
+    "langs": "Język",
+    "theme": "Tryb jasny lub ciemny"
+  },
+  "hero": {
+    "badge": "Na podstawie oficjalnej bazy 05/2026 · Kategoria B",
+    "h1": "Pytanie po polsku. Wyjaśnienie w Twoim języku.",
+    "lead": "Symulator z 2105 oficjalnymi pytaniami, 323 znakami drogowymi i zasadami egzaminu w WORD. Po uzbecku, rosyjsku i angielsku, z polskim oryginałem zawsze obok.",
+    "web": "Zacznij w przeglądarce",
+    "tg": "Otwórz w Telegramie",
+    "note": "Zacznij bez rejestracji. Całkowicie za darmo. Instaluje się na telefonie jak aplikacja."
+  },
+  "mock": {
+    "counter": "PYTANIE 7 / 32",
+    "gloss": "EN: Is the speed limit in a built-up area 50 km/h?",
+    "sample": "Przykładowe pytanie",
+    "label": "Przykładowe pytanie w aplikacji",
+    "glossLang": "en"
+  },
+  "how": {
+    "h2": "Start → WORD",
+    "steps": [
+      {
+        "t": "Ucz się",
+        "d": "Pytania według tematów, z tłumaczeniem"
+      },
+      {
+        "t": "Ćwicz",
+        "d": "Błąd widać od razu, z wyjaśnieniem"
+      },
+      {
+        "t": "Symulator",
+        "d": "Test według oficjalnych zasad"
+      },
+      {
+        "t": "WORD",
+        "d": "Idziesz na egzamin przygotowany"
+      }
+    ]
+  },
+  "stats": [
+    {
+      "n": "2105",
+      "l": "oficjalnych pytań teoretycznych"
+    },
+    {
+      "n": "323",
+      "l": "znaki drogowe"
+    },
+    {
+      "n": "5",
+      "l": "języków: UZ · RU · EN · PL · UK"
+    },
+    {
+      "n": "0 zł",
+      "l": "całkowicie za darmo"
+    }
+  ],
+  "features": {
+    "h2": "Trzy rzeczy, które prowadzą do egzaminu",
+    "sim": {
+      "h": "Symulator jak prawdziwy egzamin",
+      "p": "32 pytania, 25 minut, osobny czas na każde pytanie, bez powrotu do poprzednich. Wynik w skali 74 punktów, próg zdania 68."
+    },
+    "dialAria": "Wskaźnik punktów w formie prędkościomierza: wskazówka na 68 z 74 punktów, próg zdania",
+    "dialWord": "PUNKTY",
+    "dialUnit": "/ 74 pkt",
+    "mist": {
+      "h": "Praca nad błędami",
+      "p": "Błędne odpowiedzi są zbierane według tematów i wracają, dopóki nie odpowiesz poprawnie. Widać, który temat jest słaby."
+    },
+    "sampleView": "Przykładowy widok",
+    "bars": [
+      "Pierwszeństwo przejazdu",
+      "Znaki drogowe",
+      "Pierwsza pomoc"
+    ],
+    "ai": {
+      "h": "Asystent AI i słowniczek polskich terminów",
+      "p": "Zapytaj w swoim języku, dlaczego odpowiedź na pytanie jest taka. Polskie terminy z egzaminu zapisują się razem z tłumaczeniem."
+    },
+    "chatQ": "Dlaczego muszę tu ustąpić pierwszeństwa?",
+    "chatA": "Bo stoi znak A-7: nakazuje ustąpić pierwszeństwa pojazdom na drodze z pierwszeństwem."
+  },
+  "compare": {
+    "h2": "Czym różni się od zwykłej aplikacji z testami",
+    "otherH": "Zwykłe aplikacje z testami",
+    "other": [
+      "Większość tylko po polsku",
+      "Pełna baza płatna lub z reklamami",
+      "Brak wyjaśnienia błędu albo tylko po polsku"
+    ],
+    "ours": [
+      "Polski oryginał i tłumaczenie na uzbecki, rosyjski i angielski obok siebie",
+      "Wszystkie pytania, znaki i symulator za darmo",
+      "Każdy błąd wyjaśniony w Twoim języku"
+    ]
+  },
+  "devices": {
+    "h2": "Jedno konto, trzy miejsca",
+    "items": [
+      {
+        "h": "Strona",
+        "p": "W przeglądarce komputera lub telefonu, bez Telegrama."
+      },
+      {
+        "h": "Aplikacja (PWA)",
+        "p": "Instaluje się na ekranie głównym Androida i iPhone'a, pytania działają także offline."
+      },
+      {
+        "h": "Telegram",
+        "p": "Dotychczasowy bot i Mini App. Twoje wyniki są wszędzie takie same."
+      }
+    ]
+  },
+  "faq": {
+    "h2": "Najczęstsze pytania",
+    "items": [
+      {
+        "q": "Czy to naprawdę za darmo?",
+        "a": "Tak. Wszystkie pytania, znaki drogowe, symulator i testy psychologiczne są bezpłatne."
+      },
+      {
+        "q": "Czy działa bez Telegrama?",
+        "a": "Tak. Korzystasz na stronie lub w zainstalowanej aplikacji. Telegram jest opcjonalny."
+      },
+      {
+        "q": "Czy pytania są oficjalne?",
+        "a": "Pytania pochodzą z bazy opublikowanej przez Ministerstwo Infrastruktury."
+      },
+      {
+        "q": "W jakim języku zdaję egzamin?",
+        "a": "W Polsce egzamin teoretyczny odbywa się po polsku, angielsku, niemiecku i ukraińsku. Dlatego oryginał zawsze stoi obok tłumaczenia."
+      }
+    ]
+  },
+  "cta": {
+    "h2": "Zacznij dziś od pierwszych 20 pytań",
+    "btn": "Zacznij za darmo"
+  },
+  "hub": {
+    "topicsH": "Tematy",
+    "topics": [
+      "Pierwszeństwo przejazdu",
+      "Ograniczenia prędkości",
+      "Wyprzedzanie",
+      "Pierwsza pomoc",
+      "Wszystkie tematy"
+    ],
+    "signsH": "Znaki drogowe",
+    "signs": [
+      "Ostrzegawcze (A)",
+      "Zakazu (B)",
+      "Nakazu (C)",
+      "Informacyjne (D)",
+      "Wszystkie 323 znaki"
+    ],
+    "wordH": "Ośrodki WORD",
+    "langsH": "Języki"
+  },
+  "footer": {
+    "src": "DriveMaster AI · Źródło pytań: baza Ministerstwa Infrastruktury",
+    "terms": "Regulamin",
+    "privacy": "Prywatność",
+    "contact": "Kontakt"
+  },
+  "nf": {
+    "title": "Nie znaleziono strony",
+    "text": "Taka strona nie istnieje albo została przeniesiona.",
+    "back": "Strona główna"
+  },
+  "schema": {
+    "appDesc": "Przygotowanie do egzaminu teoretycznego na prawo jazdy kat. B: oficjalne pytania, znaki drogowe i symulator WORD z tłumaczeniem."
+  }
+}

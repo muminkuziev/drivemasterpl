@@ -1,0 +1,184 @@
+{
+  "lang": "uz",
+  "ogLocale": "uz_UZ",
+  "title": "Polsha prava testi o‘zbek tilida — WORD imtihoniga bepul tayyorgarlik",
+  "description": "2105 ta rasmiy savol, 323 ta yo‘l belgisi va haqiqiy WORD qoidalari bo‘yicha simulyator. Savol polyakcha, tushuntirish o‘zbek, rus yoki ingliz tilida. To‘liq bepul, ro‘yxatdan o‘tmasdan.",
+  "skip": "Asosiy matnga o‘tish",
+  "nav": {
+    "how": "Qanday ishlaydi",
+    "features": "Imkoniyatlar",
+    "faq": "Savollar",
+    "cta": "Bepul boshlash",
+    "langs": "Til",
+    "theme": "Kun yoki tun rejimi"
+  },
+  "hero": {
+    "badge": "Rasmiy katalog 05/2026 asosida · Kategoriya B",
+    "h1": "Savol polyakcha. Tushuntirish o‘z tilingizda.",
+    "lead": "2105 ta rasmiy savol, 323 ta yo‘l belgisi va WORD qoidalari bilan ishlaydigan simulyator. O‘zbek, rus va ingliz tilida, polyakcha asl matn doim yonida.",
+    "web": "Brauzerda boshlash",
+    "tg": "Telegramda ochish",
+    "note": "Ro‘yxatdan o‘tmasdan boshlang. To‘liq bepul. Telefonga ilova sifatida o‘rnatiladi."
+  },
+  "mock": {
+    "counter": "SAVOL 7 / 32",
+    "gloss": "Aholi punktida ruxsat etilgan tezlik 50 km/soatmi?",
+    "sample": "Namuna savol",
+    "label": "Ilovadagi savol namunasi"
+  },
+  "how": {
+    "h2": "Start → WORD",
+    "steps": [
+      {
+        "t": "O‘rgan",
+        "d": "Mavzu bo‘yicha savollar, tarjima bilan"
+      },
+      {
+        "t": "Mashq qil",
+        "d": "Xato darhol ko‘rinadi va izohlanadi"
+      },
+      {
+        "t": "Simulyator",
+        "d": "Rasmiy qoidalar bo‘yicha sinov"
+      },
+      {
+        "t": "WORD",
+        "d": "Haqiqiy imtihonga tayyor borasiz"
+      }
+    ]
+  },
+  "stats": [
+    {
+      "n": "2105",
+      "l": "rasmiy teoriya savoli"
+    },
+    {
+      "n": "323",
+      "l": "yo‘l belgisi"
+    },
+    {
+      "n": "5",
+      "l": "til: UZ · RU · EN · PL · UK"
+    },
+    {
+      "n": "0 zł",
+      "l": "to‘liq bepul"
+    }
+  ],
+  "features": {
+    "h2": "Imtihonga olib boradigan uchta narsa",
+    "sim": {
+      "h": "Haqiqiy imtihondek simulyator",
+      "p": "32 savol, 25 daqiqa, har savolga alohida vaqt, orqaga qaytish yo‘q. Natija 74 ballik shkalada, o‘tish chegarasi 68."
+    },
+    "dialAria": "Spidometr ko‘rinishidagi ball ko‘rsatkichi: strelka 74 balldan 68 da, o‘tish chegarasi",
+    "dialWord": "BALL",
+    "dialUnit": "/ 74 ball",
+    "mist": {
+      "h": "Xatolar ustida ishlash",
+      "p": "Noto‘g‘ri javoblar mavzu bo‘yicha yig‘iladi va to‘g‘ri javob bermaguningizcha qayta so‘raladi. Qaysi mavzu zaifligi ko‘rinib turadi."
+    },
+    "sampleView": "Namuna ko‘rinish",
+    "bars": [
+      "Ustunlik qoidalari",
+      "Yo‘l belgilari",
+      "Birinchi yordam"
+    ],
+    "ai": {
+      "h": "AI yordamchi va polyakcha lug‘at",
+      "p": "Savol nega shunday javoblanishini o‘z tilingizda so‘rang. Imtihonda uchraydigan polyakcha terminlar tarjimasi bilan saqlanadi."
+    },
+    "chatQ": "Nega bu yerda yo‘l berishim kerak?",
+    "chatA": "Chunki A-7 belgisi turibdi: u asosiy yo‘ldagi transportga yo‘l berishni buyuradi."
+  },
+  "compare": {
+    "h2": "Oddiy test ilovasidan farqi",
+    "otherH": "Oddiy test ilovalari",
+    "other": [
+      "Ko‘pchiligi faqat polyak tilida",
+      "To‘liq baza pullik yoki reklamali",
+      "Xato javobga izoh yo‘q yoki polyakcha"
+    ],
+    "ours": [
+      "Polyakcha asl matn va o‘zbekcha, ruscha, inglizcha tarjima yonma-yon",
+      "Barcha savollar, belgilar va simulyator bepul",
+      "Har bir xatoga o‘z tilingizda tushuntirish"
+    ]
+  },
+  "devices": {
+    "h2": "Bitta hisob, uchta joy",
+    "items": [
+      {
+        "h": "Sayt",
+        "p": "Kompyuter yoki telefon brauzerida, Telegramsiz."
+      },
+      {
+        "h": "Ilova (PWA)",
+        "p": "Android va iPhone bosh ekraniga o‘rnatiladi, savollar internetsiz ham ochiladi."
+      },
+      {
+        "h": "Telegram",
+        "p": "Mavjud bot va Mini App. Natijalaringiz hamma joyda bir xil."
+      }
+    ]
+  },
+  "faq": {
+    "h2": "Ko‘p beriladigan savollar",
+    "items": [
+      {
+        "q": "Haqiqatan bepulmi?",
+        "a": "Ha. Barcha savollar, yo‘l belgilari, simulyator va psixologik testlar bepul."
+      },
+      {
+        "q": "Telegramsiz ishlaydimi?",
+        "a": "Ha. Saytda yoki o‘rnatilgan ilovada foydalanasiz. Telegram ixtiyoriy."
+      },
+      {
+        "q": "Savollar rasmiymi?",
+        "a": "Savollar Polsha Infratuzilma vazirligi e’lon qilgan katalogdan olingan."
+      },
+      {
+        "q": "Imtihonni qaysi tilda topshiraman?",
+        "a": "Polshada nazariy imtihon polyak, ingliz, nemis va ukrain tillarida o‘tkaziladi. Shuning uchun asl matn doim tarjima yonida turadi."
+      }
+    ]
+  },
+  "cta": {
+    "h2": "Bugun birinchi 20 savoldan boshlang",
+    "btn": "Bepul boshlash"
+  },
+  "hub": {
+    "topicsH": "Mavzular",
+    "topics": [
+      "Ustunlik qoidalari",
+      "Tezlik chegaralari",
+      "Quvib o‘tish",
+      "Birinchi yordam",
+      "Barcha mavzular"
+    ],
+    "signsH": "Yo‘l belgilari",
+    "signs": [
+      "Ogohlantiruvchi (A)",
+      "Taqiqlovchi (B)",
+      "Buyuruvchi (C)",
+      "Axborot (D)",
+      "Barcha 323 belgi"
+    ],
+    "wordH": "WORD markazlari",
+    "langsH": "Tillar"
+  },
+  "footer": {
+    "src": "DriveMaster AI · Savollar manbai: Polsha Infratuzilma vazirligi katalogi",
+    "terms": "Foydalanish shartlari",
+    "privacy": "Maxfiylik",
+    "contact": "Aloqa"
+  },
+  "nf": {
+    "title": "Sahifa topilmadi",
+    "text": "Bunday sahifa yo‘q yoki ko‘chirilgan.",
+    "back": "Bosh sahifaga"
+  },
+  "schema": {
+    "appDesc": "Polshada prawo jazdy (B toifasi) nazariy imtihoniga tayyorgarlik: rasmiy savollar, yo‘l belgilari va WORD simulyatori, tarjima bilan."
+  }
+}
