@@ -16,7 +16,7 @@ const LANG_NAMES = { uz: 'O‘zbekcha', ru: 'Русский', en: 'English', pl:
 const BOT_URL = 'https://t.me/drivemasterpl_bot';
 // Until web login without Telegram exists (slice 4), every "start" button opens the bot
 // and the "start in browser" button is hidden (owner decision 2026-12-07). Flip to true in slice 4.
-const WEB_START_READY = false;
+const WEB_START_READY = true;
 const APP_URL = '/app/';
 const START_URL = WEB_START_READY ? APP_URL : BOT_URL;
 const CONTACT_URL = 'https://t.me/founder_mk';

@@ -27,6 +27,7 @@ import { Translator } from './pages/Translator';
 import { WordCenters } from './pages/WordCenters';
 import { initTelegramWebApp } from './telegram';
 import { LocaleProvider } from './i18n/LocaleContext';
+import { InstallBanner } from './components/InstallBanner';
 
 function App() {
   useEffect(() => {
@@ -62,6 +63,7 @@ function App() {
         <Route path="/translator" element={<Translator />} />
         <Route path="/legal/:doc" element={<Legal />} />
       </Routes>
+      <InstallBanner />
     </LocaleProvider>
   );
 }

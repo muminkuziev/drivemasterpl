@@ -25,11 +25,13 @@ export interface RoadSignDetail extends RoadSign {
   actionEn: string | null;
 }
 
-import { getInitData, getTelegramId } from './telegram';
+import { getInitData, getTelegramId, getWebToken } from './telegram';
 
 export function authHeaders(): Record<string, string> {
   const initData = getInitData();
-  return initData ? { 'X-Telegram-Init-Data': initData } : {};
+  if (initData) return { 'X-Telegram-Init-Data': initData };
+  const webToken = getWebToken();
+  return webToken ? { 'X-Web-Token': webToken } : {};
 }
 
 async function getJson<T>(path: string): Promise<T> {

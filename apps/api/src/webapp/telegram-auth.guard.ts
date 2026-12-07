@@ -2,6 +2,7 @@ import { CanActivate, ExecutionContext, Injectable, UnauthorizedException } from
 import { ConfigService } from '@nestjs/config';
 import { createHmac, timingSafeEqual } from 'crypto';
 import type { Request } from 'express';
+import { verifyGuestToken } from './web-guest-token.util';
 
 const MAX_INIT_DATA_AGE_SECONDS = 24 * 60 * 60;
 
@@ -30,6 +31,15 @@ export class TelegramAuthGuard implements CanActivate {
       return true;
     }
 
+    // Website / installed PWA without Telegram: signed guest token from POST /api/auth/guest.
+    const webToken = request.headers['x-web-token'];
+    if (typeof webToken === 'string' && webToken.length > 0) {
+      const webUserId = verifyGuestToken(webToken, this.config.get<string>('BOT_TOKEN'));
+      if (!webUserId) throw new UnauthorizedException("Sessiya noto'g'ri");
+      this.overrideTelegramId(request, webUserId);
+      return true;
+    }
+
     if (process.env.NODE_ENV === 'production') {
       throw new UnauthorizedException('Telegram initData talab qilinadi');
     }
@@ -41,9 +51,10 @@ export class TelegramAuthGuard implements CanActivate {
     if (request.body && typeof request.body === 'object') {
       (request.body as Record<string, unknown>).telegramId = telegramId;
     }
-    if (request.query && typeof request.query === 'object') {
-      (request.query as Record<string, unknown>).telegramId = telegramId;
-    }
+    // Express 5 parses req.query again on every read, so mutating it does not stick.
+    // Pin a copy with the verified id on this request instead.
+    const query = { ...((request.query as Record<string, unknown>) ?? {}), telegramId };
+    Object.defineProperty(request, 'query', { value: query, writable: true, configurable: true, enumerable: true });
   }
 
   private verifyInitData(initData: string): string | null {

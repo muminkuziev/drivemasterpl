@@ -12,6 +12,7 @@ import { TranslatorWebController } from './translator-web.controller';
 import { WordCentersWebController } from './word-centers-web.controller';
 import { ExamModule } from '../exam/exam.module';
 import { ExamWebController } from './exam-web.controller';
+import { WebAuthController } from './web-auth.controller';
 
 @Module({
   imports: [ContentModule, UsersModule, PaymentsModule, TranslatorModule, ExamModule],
@@ -24,6 +25,7 @@ import { ExamWebController } from './exam-web.controller';
     MediaWebController,
     TranslatorWebController,
     WordCentersWebController,
+    WebAuthController,
   ],
 })
 export class WebappModule {}

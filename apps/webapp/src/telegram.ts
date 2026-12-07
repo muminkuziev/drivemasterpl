@@ -59,6 +59,8 @@ export function openTelegramUser(username: string) {
 export function getTelegramId(): string {
   const fromTelegram = getTelegramWebApp()?.initDataUnsafe?.user?.id;
   if (fromTelegram) return String(fromTelegram);
+  const webId = localStorage.getItem(WEB_ID_KEY);
+  if (webId) return webId;
   const key = 'dm_dev_telegram_id';
   let devId = localStorage.getItem(key);
   if (!devId) {
@@ -121,4 +123,34 @@ export function getDeviceId(): string {
     localStorage.setItem(key, deviceId);
   }
   return deviceId;
+}
+
+// ---------- Website / PWA without Telegram ----------
+
+const WEB_TOKEN_KEY = 'dm_web_token';
+const WEB_ID_KEY = 'dm_web_id';
+
+/** True only inside the Telegram Mini App (the SDK script also loads in a normal browser, with empty initData). */
+export function isInsideTelegram(): boolean {
+  return getInitData().length > 0;
+}
+
+export function getWebToken(): string | null {
+  return localStorage.getItem(WEB_TOKEN_KEY);
+}
+
+/** Outside Telegram: make sure this browser has a signed guest session (created once, kept in localStorage). */
+export async function ensureWebSession(): Promise<void> {
+  if (isInsideTelegram() || getWebToken()) return;
+  try {
+    const res = await fetch('/api/auth/guest', { method: 'POST' });
+    if (!res.ok) return;
+    const data = (await res.json()) as { token?: string; telegramId?: string };
+    if (data.token && data.telegramId) {
+      localStorage.setItem(WEB_TOKEN_KEY, data.token);
+      localStorage.setItem(WEB_ID_KEY, data.telegramId);
+    }
+  } catch {
+    // offline: the app still opens; API calls retry the session on the next start
+  }
 }
